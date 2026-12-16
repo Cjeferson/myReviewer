@@ -63,6 +63,38 @@ body.travel-active[data-travel-layout="full"] .travel-view-toggle{display:none}
   body.travel-active[data-travel-layout="full"] .travel-pad button{font-size:clamp(20px,7dvh,32px)}
 }
 
+/* Travel topic picker — searchable, single-tap rows and a persistent action footer. */
+.travel-topic-dialog{width:min(100% - 28px,540px);max-height:calc(100dvh - 28px);margin:auto;padding:0;border:1px solid var(--border);border-radius:22px;background:#fff;color:var(--text);box-shadow:0 18px 60px #35162f35;overflow:hidden}
+.travel-topic-dialog[open]{display:flex;flex-direction:column}
+.travel-topic-dialog::backdrop{background:#38203288}
+.travel-topic-head{position:relative;flex:none;padding:20px 65px 14px 22px;border-bottom:1px solid var(--border)}
+.travel-topic-head h2{font-size:25px;line-height:1.2;color:var(--accent-dark);margin:4px 0 5px;letter-spacing:-.025em}
+.travel-topic-head p,.travel-topic-note{color:var(--muted);font-size:12px;line-height:1.45}
+.travel-topic-body{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden}
+.travel-topic-searchbar{flex:none;padding:14px 20px 10px;display:flex;align-items:center;gap:8px}
+.travel-topic-search{width:100%;min-width:0;min-height:44px;border:1px solid var(--border);background:#fff8fb;color:var(--text);border-radius:11px;padding:10px 13px;font-size:16px}
+.travel-topic-clear{flex:none;min-height:44px;padding:8px 12px}
+.travel-topic-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px 16px 12px;display:grid;align-content:start;gap:7px;scroll-padding:6px}
+.travel-topic-row{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:11px;min-height:61px;padding:11px 13px;border:1px solid var(--border);border-radius:12px;background:#fff;cursor:pointer;touch-action:manipulation}
+.travel-topic-row.is-selected{border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.travel-topic-row:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+.travel-topic-row input{width:20px;height:20px;accent-color:var(--accent-dark);margin:0;cursor:pointer}
+.travel-topic-row-copy{display:grid;gap:2px;min-width:0}
+.travel-topic-name{font-size:14px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.travel-topic-meta{font-size:12px;color:var(--muted);line-height:1.35}
+.travel-topic-row.is-unavailable{opacity:.6;cursor:default}
+.travel-topic-empty{color:var(--muted);font-size:14px;text-align:center;padding:24px 8px}
+.travel-topic-footer{flex:none;display:grid;gap:8px;border-top:1px solid var(--border);padding:12px 20px max(15px,env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -5px 18px #7c345908}
+.travel-topic-count{font-size:12px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.travel-topic-count strong{display:block;color:var(--accent-dark);font-size:14px;margin-bottom:2px}
+.travel-topic-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.travel-topic-actions button{min-height:48px}
+.travel-topic-current{display:grid;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.travel-topic-current strong{color:var(--accent-dark)}
+.travel-topic-current button{width:100%}
+@media(hover:hover){.travel-topic-row:not(.is-unavailable):hover{border-color:var(--accent);background:#fff4fa}}
+@media(max-width:540px){.travel-topic-dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:calc(100dvh - 12px);border-radius:22px 22px 0 0}.travel-topic-head{padding:15px 60px 11px 16px}.travel-topic-head h2{font-size:23px}.travel-topic-searchbar{padding:10px 14px 8px}.travel-topic-list{padding:2px 12px 10px}.travel-topic-row{min-height:60px}.travel-topic-footer{padding:10px 14px max(12px,env(safe-area-inset-bottom,0px))}}
+@media(max-height:480px){.travel-topic-head{padding-top:9px;padding-bottom:7px}.travel-topic-head p,.travel-topic-head .eyebrow{display:none}.travel-topic-head h2{font-size:19px;margin:0}.travel-topic-head .chapter-mode-close{top:4px;width:34px;height:34px}.travel-topic-searchbar{padding-top:5px;padding-bottom:5px}.travel-topic-footer{padding-top:6px;padding-bottom:6px;gap:4px}.travel-topic-actions button{min-height:40px}.travel-topic-footer .travel-topic-note{font-size:11px}}
 </style>
 </head>
 <body>
@@ -88,7 +120,7 @@ body.travel-active[data-travel-layout="full"] .travel-view-toggle{display:none}
       </div>
       <h2 class="section-heading">Study modes</h2>
       <div class="mode-grid" id="modeGrid">
-        <button class="mode-btn featured" type="button" data-mode="travel"><span class="mode-icon">🎧</span><span class="mode-name">Travel Mode · Listen &amp; Answer</span><span class="mode-desc">20 text-only questions · listen and tap to answer</span></button>
+        <button class="mode-btn featured" type="button" data-mode="travel"><span class="mode-icon">🎧</span><span class="mode-name">Travel Mode · Listen &amp; Answer</span><span class="mode-desc">Choose a topic · 20 text-only questions · listen and tap to answer</span></button>
         <button class="mode-btn featured" type="button" data-mode="new-25"><span class="mode-icon">🎀</span><span class="mode-name">25 New Questions</span><span class="mode-desc">Never-before-answered questions · no repeats</span></button>
         <button class="mode-btn" type="button" data-mode="mistakes"><span class="mode-icon">💗</span><span class="mode-name">My Mistakes</span><span class="mode-desc">Revisit your latest incorrect answers</span></button>
         <button class="mode-btn" type="button" data-mode="random-all"><span class="mode-icon">🔀</span><span class="mode-name">Shuffle All</span><span class="mode-desc">All questions in random order</span></button>
@@ -127,6 +159,30 @@ body.travel-active[data-travel-layout="full"] .travel-view-toggle{display:none}
       </div>
     </section>
 
+    <dialog class="travel-topic-dialog" id="travelTopicDialog" aria-labelledby="travelTopicTitle" aria-describedby="travelTopicCount">
+      <div class="travel-topic-head">
+        <span class="eyebrow">🎧 TRAVEL MODE</span>
+        <h2 id="travelTopicTitle">Choose a topic</h2>
+        <p>Listen and answer questions from your chosen chapter.</p>
+        <button type="button" class="chapter-mode-close" id="travelTopicClose" aria-label="Close topic selector">×</button>
+      </div>
+      <form class="travel-topic-body" id="travelTopicForm">
+        <div class="travel-topic-searchbar">
+          <input class="travel-topic-search" id="travelTopicSearch" type="search" placeholder="Search topics…" aria-label="Search topics" autocomplete="off">
+          <button type="button" class="secondary-btn travel-topic-clear" id="travelTopicClear" hidden>Clear</button>
+        </div>
+        <div class="travel-topic-list" id="travelTopicList" role="group" aria-label="Study topic"></div>
+        <div class="travel-topic-footer">
+          <p class="travel-topic-count" id="travelTopicCount" role="status"><strong id="travelTopicSelected"></strong><span id="travelTopicRound"></span></p>
+          <p class="travel-topic-note" id="travelTopicReplaceNote" hidden>Starting a new round replaces your saved session, but keeps your question history.</p>
+          <div class="travel-topic-actions">
+            <button type="button" class="secondary-btn" id="travelTopicCancel">Cancel</button>
+            <button type="submit" class="primary-btn" id="travelTopicStart">▶ Start review</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
     <section id="quizArea" hidden>
       <div class="quiz-toolbar">
         <div class="toolbar-actions">
@@ -145,6 +201,7 @@ body.travel-active[data-travel-layout="full"] .travel-view-toggle{display:none}
           </div>
         </div>
         <p class="travel-status" id="travelAudioStatus" role="status">Tap Listen to start audio.</p>
+        <div class="travel-topic-current"><span>Topic: <strong id="travelCurrentTopic">All topics (mixed)</strong></span><button type="button" class="secondary-btn" id="travelChangeTopic">Change topic</button></div>
         <details class="travel-options" id="travelOptions">
           <summary>Audio &amp; answer-pad settings</summary>
           <div class="travel-option-grid">
@@ -630,7 +687,7 @@ body.travel-active[data-travel-layout="full"] .travel-view-toggle{display:none}
     }
 
     function getSessionSource(config) {
-      if (config.type === "travel") return allCards.filter(card => !card.image && Object.keys(card.choices).length === 4);
+      if (config.type === "travel") return travelEligibleCards(config.setName);
       if (config.type === "set") return allCards.filter(card => card.section === config.setName);
       if (config.type === "wrong-review") return config.sourceCards || [];
       if (config.type === "mistakes") return allCards.filter(card => questionHistory[card.id]?.lastCorrect === false);
@@ -911,8 +968,8 @@ body.travel-active[data-travel-layout="full"] .travel-view-toggle{display:none}
     }
 
     function startMode(mode) {
+      if (mode === "travel") { openTravelTopics(); return; }
       const configs = {
-        "travel": {type:"travel",name:"Travel Mode · 20 Questions",limit:20,shuffleQuestions:true,shuffleChoices:false},
         "daily-plan": {type:"daily",name:"Today's Study Plan",shuffleQuestions:false,shuffleChoices:true},
         "new-25": {type:"new",name:"25 New Questions",limit:25,shuffleQuestions:false,shuffleChoices:true},
         "due": {type:"due",name:"Due for Review",shuffleQuestions:true,shuffleChoices:true},
@@ -956,7 +1013,7 @@ body.travel-active[data-travel-layout="full"] .travel-view-toggle{display:none}
       if (configs[mode]) startSession(configs[mode]);
     }
     document.addEventListener("keydown", event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || quizArea.hidden) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || quizArea.hidden || document.getElementById("travelTopicDialog").open) return;
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
       if (isTravel() && /^[a-d]$/i.test(event.key)) {
         chooseAnswer(event.key.toUpperCase());
@@ -1035,6 +1092,86 @@ body.travel-active[data-travel-layout="full"] .travel-view-toggle{display:none}
     const travel = {key:'',audio:false,token:0,timer:null,nextTimer:null,utterance:null,ready:false};
     const travelSpeech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
     function isTravel(){ return !quizArea.hidden && currentSession?.type === 'travel'; }
+    function travelEligibleCards(topic){
+      return allCards.filter(card=>!card.image && Object.keys(card.choices).length===4 && (!topic || card.section===topic));
+    }
+    const travelTopicDialog=travelEl('travelTopicDialog');
+    const travelTopicList=travelEl('travelTopicList');
+    const travelTopicSearch=travelEl('travelTopicSearch');
+    let travelTopicInvoker=null, travelTopicValue='', travelTopicEntries=[];
+    function travelTopicLabel(topic){return topic||'All topics (mixed)';}
+    function travelTopicDisplay(topic){return topic?topic.replace(/^\s*\d+\s*[.:-]?\s*/, ''):'All topics (mixed)';}
+    function refreshTravelTopicCount(){
+      const count=travelTopicEntries.find(entry=>entry.topic===travelTopicValue)?.count||0;
+      const limit=Math.min(20,count);
+      travelEl('travelTopicSelected').textContent=travelTopicDisplay(travelTopicValue);
+      travelEl('travelTopicRound').textContent=`${limit} questions this round · ${count.toLocaleString()} audio-friendly available`;
+      travelEl('travelTopicStart').disabled=!count;
+      travelTopicList.querySelectorAll('.travel-topic-row').forEach(row=>{
+        const radio=row.querySelector('input');
+        radio.checked=radio.value===travelTopicValue;
+        row.classList.toggle('is-selected',radio.checked);
+      });
+    }
+    function filterTravelTopics(){
+      const query=travelTopicSearch.value.trim().toLowerCase();
+      let visible=0;
+      travelTopicList.querySelectorAll('.travel-topic-row').forEach(row=>{
+        row.hidden=!!query&&!row.dataset.search.includes(query);
+        if(!row.hidden)visible++;
+      });
+      travelEl('travelTopicEmpty').hidden=visible>0;
+      travelEl('travelTopicClear').hidden=!travelTopicSearch.value;
+      travelTopicList.scrollTop=0;
+    }
+    function openTravelTopics(){
+      const active=isTravel();
+      const desired=active?(currentSession.setName||''):'';
+      travelTopicInvoker=document.activeElement;
+      if(active)travelStopAudio();
+      const eligible=travelEligibleCards();
+      const counts=new Map();
+      for(const card of eligible)counts.set(card.section,(counts.get(card.section)||0)+1);
+      travelTopicEntries=[{topic:'',count:eligible.length},...Object.keys(QUIZ_DATA.sets||{}).map(topic=>({topic,count:counts.get(topic)||0}))];
+      travelTopicValue=travelTopicEntries.some(entry=>entry.topic===desired&&entry.count)?desired:'';
+      travelTopicList.replaceChildren();
+      for(const {topic,count} of travelTopicEntries){
+        const row=document.createElement('label');
+        row.className='travel-topic-row'+(!count?' is-unavailable':'');
+        row.dataset.search=`${topic} ${travelTopicDisplay(topic)} ${topic?'':'mixed all random shuffle'}`.toLowerCase();
+        const radio=document.createElement('input');
+        radio.type='radio';radio.name='travelTopic';radio.value=topic;radio.disabled=!count;
+        const copy=document.createElement('span');copy.className='travel-topic-row-copy';
+        const name=document.createElement('span');name.className='travel-topic-name';name.textContent=travelTopicDisplay(topic);
+        const meta=document.createElement('span');meta.className='travel-topic-meta';meta.textContent=count?`${count.toLocaleString()} questions${topic?'':' · mixed chapters'}`:'No audio-friendly questions';
+        copy.append(name,meta);row.append(radio,copy);travelTopicList.append(row);
+      }
+      const empty=document.createElement('p');empty.id='travelTopicEmpty';empty.className='travel-topic-empty';empty.textContent='No matching topics. Try another search.';empty.hidden=true;travelTopicList.append(empty);
+      travelTopicSearch.value='';filterTravelTopics();
+      travelEl('travelTopicReplaceNote').hidden=!(active||readSavedProgress());
+      refreshTravelTopicCount();
+      travelTopicDialog.showModal();
+      travelEl('travelTopicClose').focus({preventScroll:true});
+      if(travelTopicValue)travelTopicList.querySelector('.is-selected')?.scrollIntoView({block:'nearest'});
+    }
+    function closeTravelTopics(){travelTopicDialog.close();}
+    travelTopicList.addEventListener('change',event=>{if(event.target.name==='travelTopic'){travelTopicValue=event.target.value;refreshTravelTopicCount();}});
+    travelTopicSearch.addEventListener('input',filterTravelTopics);
+    travelTopicSearch.addEventListener('keydown',event=>{if(event.key==='Enter')event.preventDefault();});
+    travelEl('travelTopicClear').addEventListener('click',()=>{travelTopicSearch.value='';filterTravelTopics();travelTopicSearch.focus();});
+    travelEl('travelTopicClose').addEventListener('click',closeTravelTopics);
+    travelEl('travelTopicCancel').addEventListener('click',closeTravelTopics);
+    travelEl('travelChangeTopic').addEventListener('click',openTravelTopics);
+    travelTopicDialog.addEventListener('close',()=>{if(travelTopicInvoker?.isConnected&&travelTopicInvoker.getClientRects().length)travelTopicInvoker.focus({preventScroll:true});travelTopicInvoker=null;});
+    travelEl('travelTopicForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      const topic=travelTopicValue;
+      const limit=Math.min(20,travelEligibleCards(topic).length);
+      if(!limit)return;
+      travelTopicInvoker=null;
+      closeTravelTopics();
+      startSession({type:'travel',setName:topic||null,name:`Travel Mode · ${travelTopicLabel(topic)} · ${limit} Questions`,limit,shuffleQuestions:true,shuffleChoices:false});
+    });
     function travelStatus(msg){travelEl('travelAudioStatus').textContent=msg;}
     function travelCancel(){
       travel.token++;clearTimeout(travel.timer);clearTimeout(travel.nextTimer);travel.timer=null;travel.nextTimer=null;travel.utterance=null;
@@ -1155,6 +1292,7 @@ body.travel-active[data-travel-layout="full"] .travel-view-toggle{display:none}
     function travelRender(){
       if(!isTravel()){if(travel.key)travelLeave();return;}
       document.body.classList.add('travel-active');travelEl('travelSettings').hidden=false;travelEl('travelDock').hidden=false;
+      travelEl('travelCurrentTopic').textContent=travelTopicLabel(currentSession.setName);
       const card=sessionCards[currentCard];const saved=answers.get(card.id);const key=`${currentCard}:${card.id}:${saved?.displayLetter||''}`;
       for(const btn of travelEl('travelPad').querySelectorAll('button')){
         const choice=card.displayChoices.find(c=>c.displayLetter===btn.dataset.letter);
